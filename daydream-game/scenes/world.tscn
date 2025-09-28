@@ -1,0 +1,288 @@
+[gd_scene load_steps=36 format=3 uid="uid://cmniagjpp83jc"]
+
+[ext_resource type="Texture2D" uid="uid://chd3dcooemg7l" path="res://images/橋.png" id="1_4mrxx"]
+[ext_resource type="Script" uid="uid://ducup88qw7rs4" path="res://sprite/play.gd" id="1_rwgxs"]
+[ext_resource type="Texture2D" uid="uid://ctfro5lrmvfu8" path="res://images/R休息上.png" id="3_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://65snvvqofofb" path="res://images/R揮劍1_1-.png" id="3_navra"]
+[ext_resource type="Texture2D" uid="uid://8uv55t602amp" path="res://images/RFlame1.png" id="3_qfnet"]
+[ext_resource type="Texture2D" uid="uid://c3c7xm75d88hf" path="res://images/R休息下.png" id="4_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://binxis8sy2sjc" path="res://images/RFlame2.png" id="4_i7141"]
+[ext_resource type="Texture2D" uid="uid://puwg1vskhkwu" path="res://images/R揮劍1_2.png" id="4_luhhm"]
+[ext_resource type="Texture2D" uid="uid://b0um40cqbugmw" path="res://images/RFlame3.png" id="5_4mrxx"]
+[ext_resource type="Texture2D" uid="uid://cxcu1eignuwel" path="res://images/R跳劈1.png" id="5_xgqkh"]
+[ext_resource type="Texture2D" uid="uid://dmrc7rim23306" path="res://images/RFlame4.png" id="6_7r4gi"]
+[ext_resource type="Texture2D" uid="uid://beabm6vl4h1ql" path="res://images/跳躍2.png" id="6_37qwj"]
+[ext_resource type="Texture2D" uid="uid://cgx2rcrgv52l4" path="res://images/R跳劈2.png" id="6_munwf"]
+[ext_resource type="Texture2D" uid="uid://bxqxdcjxcxte" path="res://images/R揮劍2_2.png" id="6_rup4s"]
+[ext_resource type="Texture2D" uid="uid://ddmq7f2gvf3g0" path="res://images/R跳劈3.png" id="7_ts3gi"]
+[ext_resource type="Texture2D" uid="uid://0opfgs1vmh1o" path="res://images/R跳劈4.png" id="8_0nbtd"]
+[ext_resource type="Texture2D" uid="uid://bncksk3xx0twu" path="res://images/R跳劈6.png" id="9_37qwj"]
+[ext_resource type="Texture2D" uid="uid://cn5r4mjfvbrov" path="res://images/R跳劈8.png" id="10_navra"]
+[ext_resource type="Texture2D" uid="uid://dybaon88t4gwd" path="res://images/R跳劈7.png" id="11_luhhm"]
+[ext_resource type="Texture2D" uid="uid://cfga5ged2nxnr" path="res://images/R跳劈9.png" id="12_fh13f"]
+[ext_resource type="Texture2D" uid="uid://6mukas0amo5l" path="res://images/R跳劈10.png" id="13_rup4s"]
+[ext_resource type="Texture2D" uid="uid://bewg3s76xyg58" path="res://images/R跳劈11.png" id="14_4kbfs"]
+[ext_resource type="Texture2D" uid="uid://stil433xjsyx" path="res://images/R跳劈12.png" id="15_f17e3"]
+[ext_resource type="Texture2D" uid="uid://ppgnaurdc0wv" path="res://images/R跳劈5.png" id="16_x2olw"]
+[ext_resource type="Texture2D" uid="uid://3l0o3vx5v10b" path="res://images/R跳劈13.png" id="17_817gm"]
+[ext_resource type="Texture2D" uid="uid://ddn3f1ktvcb1n" path="res://images/R跳劈14.png" id="18_ggc52"]
+[ext_resource type="Texture2D" uid="uid://d07x8nicg1hql" path="res://images/R跳劈15.png" id="19_l8ah6"]
+[ext_resource type="Texture2D" uid="uid://cmqh3t2hubtiu" path="res://images/R跳劈16.png" id="20_e75v4"]
+[ext_resource type="Texture2D" uid="uid://bi17iwbhtsawg" path="res://images/R跳劈17.png" id="21_8u370"]
+[ext_resource type="PackedScene" uid="uid://d3wnq0rh2wre1" path="res://scenes/spear.tscn" id="31_luhhm"]
+
+[sub_resource type="GDScript" id="GDScript_luhhm"]
+script/source = "extends Node2D
+
+@export var spear_scene: PackedScene   # 指定 Spear.tscn
+@export var spear_timer : Timer
+
+func _process(delta: float) -> void:
+	spear_timer.wait_time -= 0.2 * delta
+	spear_timer.wait_time = clamp(spear_timer.wait_time, 1, 3)
+
+
+	
+
+#func _on_timer_timeout() -> void:
+	#pass # Replace with function body.
+
+
+func spear() -> void:
+	var spear_node = spear_scene.instantiate()
+	spear_node.position = Vector2(520, randf_range(25,120))
+	get_tree().current_scene.add_child(spear_node)
+"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4wyf3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_navra")
+}, {
+"duration": 1.5,
+"texture": ExtResource("9_37qwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_luhhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rup4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_navra")
+}],
+"loop": true,
+"name": &"attack1",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_817gm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_rup4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_munwf")
+}, {
+"duration": 1.5,
+"texture": ExtResource("8_0nbtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_8u370")
+}],
+"loop": true,
+"name": &"attack2",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_l8ah6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ggc52")
+}],
+"loop": true,
+"name": &"game_over",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4mrxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_7r4gi")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_37qwj")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_xgqkh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_munwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ts3gi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_0nbtd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_37qwj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_navra")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_luhhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_fh13f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rup4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4kbfs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_f17e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_x2olw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_817gm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ggc52")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_l8ah6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_e75v4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_8u370")
+}],
+"loop": true,
+"name": &"jump_attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qfnet")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7r4gi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4mrxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i7141")
+}],
+"loop": true,
+"name": &"run",
+"speed": 13.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_navra"]
+radius = 16.333336
+height = 48.666656
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_37qwj"]
+radius = 163.35925
+height = 506.35974
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4mrxx"]
+distance = -484.0
+
+[node name="world" type="Node2D" node_paths=PackedStringArray("spear_timer")]
+y_sort_enabled = true
+position = Vector2(1, 0)
+script = SubResource("GDScript_luhhm")
+spear_scene = ExtResource("31_luhhm")
+spear_timer = NodePath("Timer")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(520.5, 336)
+scale = Vector2(0.8222656, 0.75)
+texture = ExtResource("1_4mrxx")
+
+[node name="Play" type="CharacterBody2D" parent="." node_paths=PackedStringArray("score_label")]
+position = Vector2(211, 410)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_rwgxs")
+score_label = NodePath("../CanvasLayer/Label")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Play"]
+position = Vector2(6.6666665, -13.333435)
+sprite_frames = SubResource("SpriteFrames_4wyf3")
+animation = &"idle"
+
+[node name="CollisionShape2D_Standing" type="CollisionShape2D" parent="Play"]
+position = Vector2(-70, 6.666668)
+scale = Vector2(10, 10)
+shape = SubResource("CapsuleShape2D_navra")
+
+[node name="CollisionShape2D_Crouching" type="CollisionShape2D" parent="Play"]
+position = Vector2(-64, 67)
+rotation = 1.5812683
+shape = SubResource("CapsuleShape2D_37qwj")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="StaticBody2D up" type="StaticBody2D" parent="Node2D"]
+position = Vector2(538, 485)
+rotation = -3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D up"]
+shape = SubResource("WorldBoundaryShape2D_4mrxx")
+
+[node name="StaticBody2D down" type="StaticBody2D" parent="Node2D"]
+position = Vector2(187, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D down"]
+shape = SubResource("WorldBoundaryShape2D_4mrxx")
+
+[node name="StaticBody2D left" type="StaticBody2D" parent="Node2D"]
+position = Vector2(492, 369)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D left"]
+shape = SubResource("WorldBoundaryShape2D_4mrxx")
+
+[node name="StaticBody2D right" type="StaticBody2D" parent="Node2D"]
+position = Vector2(659, 411)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D right"]
+shape = SubResource("WorldBoundaryShape2D_4mrxx")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="CanvasLayer"]
+offset_right = 242.0
+offset_bottom = 71.0
+theme_override_font_sizes/font_size = 30
+
+[connection signal="timeout" from="Timer" to="." method="spear"]
+[connection signal="timeout" from="Timer" to="." method="spikes_"]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=6 format=3 uid="uid://cn5oaoqibtjv3"]
+
+[ext_resource type="Texture2D" uid="uid://ds1oqcpwqnttj" path="res://images/R地刺2.png" id="1_8dklb"]
+[ext_resource type="Script" uid="uid://c1jpln2fjh8qu" path="res://sprite/地刺.gd" id="1_bd3xt"]
+[ext_resource type="Texture2D" uid="uid://4b2c5nnjpt2j" path="res://images/R地刺1.png" id="2_bd3xt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0k56"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8dklb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bd3xt")
+}],
+"loop": true,
+"name": &"move",
+"speed": 12.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsmsu"]
+size = Vector2(388, 130)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_bd3xt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t0k56")
+animation = &"move"
+autoplay = "move"
+frame = 1
+frame_progress = 0.6477989
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 7)
+shape = SubResource("RectangleShape2D_xsmsu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

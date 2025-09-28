@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3wnq0rh2wre1"]
+
+[ext_resource type="Texture2D" uid="uid://bherwsotxomhl" path="res://images/長茅-removebg-preview.png" id="1_7ovep"]
+[ext_resource type="Script" uid="uid://c6k2gubpihtyp" path="res://sprite/長茅tscn.gd" id="1_bsixn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bsixn"]
+size = Vector2(624.81964, 48.36055)
+
+[node name="Spear" type="Area2D"]
+y_sort_enabled = true
+scale = Vector2(0.5, 1)
+script = ExtResource("1_bsixn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(761, 351.00003)
+rotation = 3.1415927
+scale = Vector2(0.5169492, 0.5169492)
+texture = ExtResource("1_7ovep")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(760, 352)
+rotation = -3.1415925
+scale = Vector2(0.5169492, 0.5169492)
+shape = SubResource("RectangleShape2D_bsixn")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
